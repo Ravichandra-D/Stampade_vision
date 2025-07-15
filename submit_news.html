@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stampede/Overcrowding Incident Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .required-asterisk {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stampede/Overcrowding Incident Report</h1>
+        <form action="upload.php" method="post" enctype="multipart/form-data">
+
+            <label>Time & Date of Incident:<span class="required-asterisk">*</span></label>
+            <input type="datetime-local" name="incident_datetime" required>
+
+            <label>Location - Venue Name:<span class="required-asterisk">*</span></label>
+            <input type="text" name="venue_name" required>
+
+            <label>GPS Coordinates:</label>
+            <input type="text" name="gps_coordinates">
+
+            <label>Crowd Estimation:</label>
+            <select name="crowd_estimation">
+                <option value="">Select</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Very High">Very High</option>
+            </select>
+
+            <label>Is the crowd moving or stuck?<span class="required-asterisk">*</span></label>
+            <select name="crowd_status" required>
+                <option value="">Select</option>
+                <option value="Moving">Moving</option>
+                <option value="Stuck">Stuck</option>
+            </select>
+
+            <label>Level of Danger (Your Perception):<span class="required-asterisk">*</span></label>
+            <select name="danger_level" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Severe">Severe</option>
+            </select>
+
+            <label>Visible Casualties/Injuries:<span class="required-asterisk">*</span></label>
+            <select name="casualties" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+            </select>
+
+            <label>If Yes, Approximate Number of Injured People:<span class="required-asterisk">*</span></label>
+            <input type="number" name="injured_count" min="0">
+
+            <label>Presence of Authorities:<span class="required-asterisk">*</span></label>
+            <select name="authorities_present" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="Not Sure">Not Sure</option>
+            </select>
+
+            <label>Upload Media (Photo/Video):<span class="required-asterisk">*</span></label>
+            <input type="file" name="media[]" accept="image/*,video/*" multiple required>
+
+            <label>Additional Comments:</label>
+            <textarea name="comments"></textarea>
+
+            <label>Reporter Details:</label>
+            <input type="text" name="reporter_name" placeholder="Name">
+            <input type="text" name="reporter_contact" placeholder="Contact">
+
+            <input type="submit" value="Submit Report">
+        </form>
+    </div>
+</body>
+</html>

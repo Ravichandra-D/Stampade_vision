@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stampede Vision</title>
+
+  <!-- Bootstrap CSS for dashboard part -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Global Styles */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #F5F8FA;
+      color: #0B1C2C;
+      padding-top: 60px; /* For fixed navbar */
+      box-sizing: border-box;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #0B1C2C;
+      padding: 0.8rem 2rem;
+      height: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      margin-right: 2rem;
+    }
+
+    .logo {
+      height: 40px;
+      width: auto;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      flex-grow: 1;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #4DA8DA;
+    }
+
+    .login-btn {
+      background-color: #105989;
+      color: #0B1C2C;
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 2rem 60px;
+      min-height: 100vh;
+      padding-top: 120px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    #about { background-color: #DDE6ED; }
+    #team { background-color: #F5F8FA; }
+    #technology { background-color: #DDE6ED; }
+    #dashboard { background-color: #F5F8FA; }
+    #research { background-color: #DDE6ED; }
+    #submit-news { background-color: #F5F8FA; }
+    #contact { background-color: #DDE6ED; }
+    #suggestion { background-color: #F5F8FA; }
+
+    /* About Us Styling */
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .about-container h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: #0B1C2C;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .about-card {
+      background-color: #F5F8FA;
+      border-left: 6px solid #4DA8DA;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-card h3 {
+      color: #1F3B57;
+      margin-bottom: 0.8rem;
+      font-size: 1.3rem;
+    }
+
+    .about-card p {
+      color: #0B1C2C;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Team Grid Styling */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .team-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(77, 168, 218, 0.2);
+      padding: 1.5rem 1rem 2rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(77, 168, 218, 0.4);
+    }
+
+    .team-card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 4px solid #4DA8DA;
+    }
+
+    .team-card h3 {
+      margin: 0.5rem 0 0.3rem;
+      font-size: 1.4rem;
+      color: #0B1C2C;
+    }
+
+    .team-card p {
+      font-size: 1rem;
+      color: #4A5A6A;
+      margin: 0;
+    }
+
+    /* Responsive navbar */
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        padding: 1rem 1rem;
+      }
+      .nav-left {
+        margin-bottom: 0.5rem;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+        flex-grow: 0;
+      }
+      .login-btn {
+        align-self: center;
+      }
+      body {
+        padding-top: 120px;
+      }
+    }
+
+    /* --- Dashboard styles from your snippet --- */
+    #dashboard header {
+      background: linear-gradient(90deg, #004d7a, #008793);
+      color: white;
+      padding: 20px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      margin: -100px -2rem 20px -2rem; /* Extend full width */
+      border-radius: 15px;
+    }
+
+    #dashboard .dashboard-container {
+      padding: 0;
+    }
+
+    #dashboard .card-custom {
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin-bottom: 30px;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    #dashboard .card-custom:hover {
+      transform: scale(1.02);
+    }
+
+    #dashboard .risk-high {
+      color: #dc3545;
+      font-weight: 700;
+    }
+
+    #dashboard .risk-medium {
+      color: #ffc107;
+      font-weight: 700;
+    }
+
+    #dashboard .risk-low {
+      color: #198754;
+      font-weight: 700;
+    }
+
+    #dashboard .chart-container {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+
+    #dashboard .footer {
+      background-color: #343a40;
+      color: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+      border-radius: 0 0 15px 15px;
+    }
+
+    #dashboard .info-icon {
+      font-size: 1.4rem;
+      margin-right: 5px;
+      color: #17a2b8;
+    }
+
+    #dashboard .stat-label {
+      font-weight: 600;
+    }
+
+    #dashboard .section-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    #dashboard .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #dashboard .search-login-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 576px) {
+      #dashboard .search-login-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-left">
+      <img src="stampede-icon.png" alt="Stampede Vision" class="logo" />
+    </div>
+    <div class="nav-links">
+      <a href="#about">About Us</a>
+      <a href="#team">Our Team</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#technology">Technology</a>      
+      <a href="submit_news.html">Submit News</a>
+      <a href="#contact">Contact</a>
+      <a href="login.html" class="login-btn">Login</a>
+      
+    </div>
+    
+  </nav>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="about-container">
+      <h2>About Us</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Our Mission</h3>
+          <p>To save lives by predicting and preventing stampedes using real-time data and AI.</p>
+        </div>
+        <div class="about-card">
+          <h3>Who We Are</h3>
+          <p>A multidisciplinary team focused on crowd safety through technology and expertise.</p>
+        </div>
+        <div class="about-card">
+          <h3>What We Do</h3>
+          <p>We analyze crowd behavior and environmental factors to predict and alert against stampede risks.</p>
+        </div>
+        <div class="about-card">
+          <h3>Why It Matters</h3>
+          <p>Early warnings can prevent panic, save lives, and support smarter emergency responses.</p>
+        </div>
+        <div class="about-card">
+          <h3>Our Vision</h3>
+          <p>A safer world where all large gatherings use predictive safety technology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team">
+    <div class="about-container">
+      <h2>Our Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="images/saikat.jpg" alt="Saikat" />
+          <h3>Saikat</h3>
+          <p>Team Lead - Driving innovation in crowd safety.</p>
+        </div>
+        <div class="team-card">
+          <img src="images/samiksha.jpg" alt="Samiksha" />
+          <h3>Samiksha</h3>
+          <p>Data Scientist - Analyzing patterns and predictions.</p>
+        </div>
+        <div class="team-card">
+          <img src="images/ravichandra.jpg" alt="Ravichandra" />
+          <h3>Ravichandra</h3>
+          <p>Software Engineer - Building robust applications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Section -->
+  <section id="dashboard">
+    <header>
+      <div class="container header-row">
+        <div>
+          <h1 class="mb-0">Stampede Prediction Dashboard</h1>
+          <h4 class="mb-0">Live Monitoring: Bangalore, India</h4>
+        </div>
+        <div class="search-login-group">
+          <input type="text" class="form-control" placeholder="Search..." style="max-width: 200px;" />
+        </div>
+      </div>
+    </header>
+
+    <div class="container dashboard-container">
+      <div class="row">
+        <!-- Risk Level Card -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card-custom">
+            <h5>Current Risk Level</h5>
+            <p class="display-6 risk-high">HIGH</p>
+            <p>Last Updated: <strong>13 July 2025, 10:23 AM</strong></p>
+          </div>
+        </div>
+
+        <!-- Crowd Count Card -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card-custom">
+            <h5>Live Crowd Count</h5>
+            <p class="display-6">2,431</p>
+            <p>From camera ID: CAM-BLR-001</p>
+          </div>
+        </div>
+
+        <!-- Crowd Density Card -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card-custom">
+            <h5>Current Density</h5>
+            <p class="display-6">4.3 people/m²</p>
+            <p>Area Scanned: 200 m²</p>
+          </div>
+        </div>
+
+        <!-- Speed and Direction Card -->
+        <div class="col-lg-6 col-md-6">
+          <div class="card-custom">
+            <h5>Average Movement Speed</h5>
+            <p class="display-6">0.7 m/s</p>
+            <h5 class="mt-4">Crowd Direction</h5>
+            <p class="display-6">North-East</p>
+          </div>
+        </div>
+
+        <!-- Distress Index Card -->
+        <div class="col-lg-6 col-md-6">
+          <div class="card-custom">
+            <h5>Distress Index</h5>
+            <p class="display-6 text-danger">0.9 (Critical)</p>
+            <p>Detection via movement anomaly + audio analysis</p>
+          </div>
+        </div>
+
+        <!-- Alert Panel -->
+        <div class="col-md-12">
+          <div class="card-custom bg-danger text-white">
+            <h5 class="mb-3">🚨 Alert Panel</h5>
+            <p><strong>Warning:</strong> Crowd density threshold exceeded. Immediate crowd control recommended.</p>
+            <p><strong>Suggested Action:</strong> Notify on-ground authorities and redirect flow paths.</p>
+          </div>
+        </div>
+
+        <!-- Historical Graphs Card -->
+        <div class="col-md-12">
+          <div class="card-custom">
+            <h5>Crowd Density Over Time</h5>
+            <div class="chart-container">
+              <canvas id="densityChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movement Heatmap -->
+        <div class="col-md-12">
+          <div class="card-custom">
+            <h5>Heatmap Overview</h5>
+            <p>This section will display a heatmap visualization of crowd concentration in different zones.</p>
+            <img src="heatmap-placeholder.png" alt="Heatmap" class="img-fluid rounded" />
+          </div>
+        </div>
+
+        <!-- Map Card -->
+        <div class="col-md-12">
+          <div class="card-custom">
+            <h5>Location Map</h5>
+            <iframe
+              src="https://maps.google.com/maps?q=bangalore&z=15&output=embed"
+              width="100%"
+              height="300"
+              frameborder="0"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Admin Log Panel -->
+        <div class="col-md-12">
+          <div class="card-custom">
+            <h5>Recent Admin Actions</h5>
+            <ul>
+              <li>[10:22 AM] - Risk alert triggered for CAM-BLR-001</li>
+              <li>[10:20 AM] - Heatmap updated</li>
+              <li>[10:18 AM] - System scan initialized</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2025 Stampede Prevention AI System | Developed by Samiksha Saikat</p>
+    </div>
+  </section>
+
+  <!-- Other sections placeholders -->
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stampede/Overcrowding Incident Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f4f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    .required-asterisk {
+      color: red;
+    }
+
+    /* Technology Section Styling - matching About section style */
+
+    .technology-container {
+      max-width: 900px;
+      margin: 40px auto 60px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+    .technology-container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2c3e50;
+    }
+
+    .technology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .technology-card {
+      background-color: #fafafa;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.07);
+      transition: transform 0.2s ease;
+    }
+
+    .technology-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .technology-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .technology-card p {
+      line-height: 1.6;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Stampede/Overcrowding Incident Report</h1>
+    <form action="upload.php" method="post" enctype="multipart/form-data">
+
+      <label>Time & Date of Incident:<span class="required-asterisk">*</span></label>
+      <input type="datetime-local" name="incident_datetime" required>
+
+      <label>Location - Venue Name:<span class="required-asterisk">*</span></label>
+      <input type="text" name="venue_name" required>
+
+      <label>GPS Coordinates:</label>
+      <input type="text" name="gps_coordinates">
+
+      <label>Crowd Estimation:</label>
+      <select name="crowd_estimation">
+        <option value="">Select</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+        <option value="Very High">Very High</option>
+      </select>
+
+      <label>Is the crowd moving or stuck?<span class="required-asterisk">*</span></label>
+      <select name="crowd_status" required>
+        <option value="">Select</option>
+        <option value="Moving">Moving</option>
+        <option value="Stuck">Stuck</option>
+      </select>
+
+      <label>Level of Danger (Your Perception):<span class="required-asterisk">*</span></label>
+      <select name="danger_level" required>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+        <option value="Severe">Severe</option>
+      </select>
+
+      <label>Visible Casualties/Injuries:<span class="required-asterisk">*</span></label>
+      <select name="casualties" required>
+        <option value="No">No</option>
+        <option value="Yes">Yes</option>
+      </select>
+
+      <label>If Yes, Approximate Number of Injured People:<span class="required-asterisk">*</span></label>
+      <input type="number" name="injured_count" min="0">
+
+      <label>Presence of Authorities:<span class="required-asterisk">*</span></label>
+      <select name="authorities_present" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+        <option value="Not Sure">Not Sure</option>
+      </select>
+
+      <label>Upload Media (Photo/Video):<span class="required-asterisk">*</span></label>
+      <input type="file" name="media[]" accept="image/*,video/*" multiple required>
+
+      <label>Additional Comments:</label>
+      <textarea name="comments"></textarea>
+
+      <label>Reporter Details:</label>
+      <input type="text" name="reporter_name" placeholder="Name">
+      <input type="text" name="reporter_contact" placeholder="Contact">
+
+      <input type="submit" value="Submit Report">
+    </form>
+  </div>
+
+  <section id="technology">
+    <div class="technology-container">
+      <h2>Technology</h2>
+      <div class="technology-grid">
+        <div class="technology-card">
+          <h3>Preprocessing</h3>
+          <p>Normalization, resizing, Gaussian blur, denoising, frame extraction, keypoint detection (YOLOv8-pose), RGB-to-Thermal translation (MU-Net/DDPM), normalization & scaling.</p>
+        </div>
+        <div class="technology-card">
+          <h3>Feature Extraction</h3>
+          <p>CNN, LBP, Inception v3, VGG, ResNet, DenseNet, GCN-GRU.</p>
+        </div>
+        <div class="technology-card">
+          <h3>Temporal Modeling</h3>
+          <p>LSTM, Random Forest (RF), SVM, Optical Flow (DeepROD).</p>
+        </div>
+        <div class="technology-card">
+          <h3>Object Detection</h3>
+          <p>YOLO and YOLOv8.</p>
+        </div>
+        <div class="technology-card">
+          <h3>Density Classification</h3>
+          <p>BC / MCMS-BCNN and YOLOv8-based classification.</p>
+        </div>
+        <div class="technology-card">
+          <h3>Real-time Alerts & Dashboard</h3>
+          <p>Automated alerts, live visualization, and event logs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+
+  
+  
+  </section>
+  <section id="contact">
+    <h2 style="text-align:center;">Contact Section (Coming Soon)</h2>
+  </section>
+  
+
+  <!-- Chart.js for dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('densityChart').getContext('2d');
+    const densityChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['9:00', '9:15', '9:30', '9:45', '10:00', '10:15', '10:30'],
+        datasets: [
+          {
+            label: 'Density (people/m²)',
+            data: [2.1, 2.8, 3.5, 4.0, 4.3, 4.8, 5.0],
+            backgroundColor: 'rgba(255,99,132,0.2)',
+            borderColor: 'rgba(255,99,132,1)',
+            borderWidth: 2,
+            tension: 0.4,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true },
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'People per Square Meter',
+            },
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Time',
+            },
+          },
+        },
+      },
+    });
+  </script>
+</body>
+</html>
